@@ -1,0 +1,32 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="@drawable/glass_background">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="ЧИСТАЯ СЛОБОДА" android:textColor="#BFFFFFFF"
+        android:textSize="11sp" android:letterSpacing="0.08" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="42dp" android:layout_height="wrap_content"
+            android:text="2" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="30sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Трамвай" android:textColor="#EFFFFFFF" android:textSize="13sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="—:—" android:textColor="#70F0A0" android:textStyle="bold" android:textSize="22sp" />
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#30FFFFFF" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="42dp" android:layout_height="wrap_content"
+            android:text="8" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="30sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Трамвай" android:textColor="#EFFFFFFF" android:textSize="13sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="—:—" android:textColor="#70F0A0" android:textStyle="bold" android:textSize="22sp" />
+    </LinearLayout>
+    <TextView android:id="@+id/updated" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Расписание пока не подключено"
+        android:textColor="#99FFFFFF" android:textSize="9sp" />
+</LinearLayout>
