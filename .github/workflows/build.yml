@@ -1,26 +1,36 @@
-plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-}
 
-android {
-    namespace = "com.example.tramv"
-    compileSdk = 35
+name: Build Android widget APK
 
-    defaultConfig {
-        applicationId = "com.example.tramv"
-        minSdk = 23
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
-    }
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tram-widget-project.zip'
+      - '.github/workflows/build.yml'
+      - 'app/build.gradle.kts'
 
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-}
+      - name: Extract project
+        run: unzip -o tram-widget-project.zip -d .
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        run: gradle assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tram-widget-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
